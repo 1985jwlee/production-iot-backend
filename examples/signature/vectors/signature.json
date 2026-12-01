@@ -1,0 +1,30 @@
+{
+  "key": "example-only-key-0123456789abcdef",
+  "vectors": [
+    {
+      "json": "{\"b\":1,\"a\":2}",
+      "canonical": "{\"a\":2,\"b\":1}",
+      "hmac": "dvf56wvBKXiTDYLXsA8ewMXQuDpB1+wQrmoMkKivmuA="
+    },
+    {
+      "json": "{\"deviceId\":\"dev-1\",\"durationSec\":120,\"requestedAt\":\"2026-07-01T03:00:00.000Z\"}",
+      "canonical": "{\"deviceId\":\"dev-1\",\"durationSec\":120,\"requestedAt\":\"2026-07-01T03:00:00.000Z\"}",
+      "hmac": "aA9aFJFoEAkX+3OZE1s76PvNXemL75hhgF5MYisHYXY="
+    },
+    {
+      "json": "{\"value\":1.0,\"ratio\":0.1,\"delta\":-3.25,\"big\":100}",
+      "canonical": "{\"big\":100,\"delta\":-3.25,\"ratio\":0.1,\"value\":1}",
+      "hmac": "Z6a87tWNOFinn/Y8JKRC2F8CcPfIVr+GveqmGEXvP78="
+    },
+    {
+      "json": "{\"note\":\"현장 메모\",\"nested\":{\"z\":[3,null,1],\"a\":{\"y\":true,\"x\":null}}}",
+      "canonical": "{\"nested\":{\"a\":{\"y\":true},\"z\":[3,1]},\"note\":\"현장 메모\"}",
+      "hmac": "k7or60BTSO8SXvSJcSaViX7Cxq9WqLT8xqteIzfjdqw="
+    },
+    {
+      "json": "{\"text\":\"줄\\n바꿈과 \\\"따옴표\\\", a<b&c\",\"empty\":{},\"list\":[]}",
+      "canonical": "{\"empty\":{},\"list\":[],\"text\":\"줄\\n바꿈과 \\\"따옴표\\\", a<b&c\"}",
+      "hmac": "AoTKZC5K/S2lzg/LcWWsBdhbMbg6KOYKCP5NLCU11Ak="
+    }
+  ]
+}
