@@ -1,0 +1,9 @@
+{
+  "name": "production-iot-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "vectors": "bun run signature/ts/make-vectors.ts > signature/vectors/signature.json"
+  }
+}
