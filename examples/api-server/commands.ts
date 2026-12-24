@@ -1,6 +1,5 @@
 // API 서버의 살수 명령 처리
-// 명령 행을 먼저 PENDING 으로 저장하고, 발행은 릴레이가 한다. 명령 행이 곧 outbox 행이다.
-// 서버가 발행 직전에 죽어도 PENDING 행이 남아 재시작 후 다시 나간다.
+// 저장에 성공하면 바로 보낸다. 보내지 못한 PENDING 행은 다시 찾되, 정지만 다시 보내고 분사는 다시 보내지 않는다.
 // 상태는 조건부 갱신(UPDATE ... WHERE state IN (...))으로만 바꾸고, 바뀐 행 수로 성공을 판단한다.
 
 export type State = "PENDING" | "SENT" | "ACKED" | "FAILED" | "EXPIRED" | "UNCONFIRMED";
@@ -47,7 +46,7 @@ export class CommandTable {
 
 export type Send = (deviceId: string, key: string, body: unknown) => Promise<void>;
 
-// 릴레이: PENDING 행을 보내고, 전달이 확인되면 SENT 로 바꾼다. 실패하면 PENDING 으로 남아 다음 주기에 다시 간다.
+// 예제는 단순하게 PENDING 을 모두 다시 보낸다. 실제 서비스는 정지 명령만 다시 보낸다.
 export async function relay(t: CommandTable, send: Send, now = Date.now()) {
   let sent = 0;
   for (const row of t.rows.values()) {
