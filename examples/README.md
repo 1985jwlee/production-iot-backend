@@ -35,7 +35,7 @@ C# 쪽은 패키지 복원 없이 돌리려고 xUnit 대신 작은 확인 함수
 
 | 파일 | 내용 | 본문 |
 |---|---|---|
-| `plc-service/CommitAfterProcess.cs` | 자동 커밋과 Latest 시작 위치가 명령을 건너뛰는 과정, 처리 후 커밋, 병렬 처리 중 워터마크 커밋 | README 6.1 |
+| `plc-service/CommitAfterProcess.cs` | 커밋 기록이 없을 때 Latest 시작 위치가 명령을 건너뛰는 과정, 자동 커밋 대신 처리 후 커밋, 병렬 처리 중 워터마크 커밋 | README 6.1 |
 | `plc-service/Dedupe.cs` | 캐시 락과 명령 기록 두 겹. 캐시 장애 때 시작은 막고 정지는 통과. DB 만으로 판정하면 생기는 경합 | README 6.2 |
 | `api-server/commands.ts` | 명령 행을 outbox 로 쓰는 방식, 상태 6개와 조건부 전이, 응답 시간 초과 | README 6.3 |
 | `scheduler/publish-lock.cs` | 현장과 시간 슬롯 단위 발행 락, 소유자 확인 후 해제 | README 6.4 |
